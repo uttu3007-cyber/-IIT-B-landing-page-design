@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Hero Landing</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f172a; /* dark navy */
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1.2s ease forwards 1.5s;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1.2s ease forwards 2.2s;
+      color: #e2e8f0;
+    }
+
+    /* Circle background animation */
+    .circles {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+    }
+
+    .circles span {
+      position: absolute;
+      border: 2px solid #38bdf8;
+      border-radius: 50%;
+      animation: pulse 6s infinite;
+      opacity: 0.7;
+    }
+
+    .circles span:nth-child(1) {
+      width: 200px;
+      height: 200px;
+      animation-delay: 0s;
+    }
+
+    .circles span:nth-child(2) {
+      width: 350px;
+      height: 350px;
+      animation-delay: 1s;
+      border-color: #818cf8;
+    }
+
+    .circles span:nth-child(3) {
+      width: 500px;
+      height: 500px;
+      animation-delay: 2s;
+      border-color: #f472b6;
+    }
+
+    .circles span:nth-child(4) {
+      width: 700px;
+      height: 700px;
+      animation-delay: 3s;
+      border-color: #38bdf8;
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.2;
+      }
+      50% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      100% {
+        transform: scale(1.1);
+        opacity: 0.1;
+      }
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="circles">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <h1>Innovate. Create. Inspire.</h1>
+    <p>Where imagination meets technology</p>
+  </div>
+</body>
+</html>
