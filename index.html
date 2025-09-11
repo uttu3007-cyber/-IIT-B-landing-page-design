@@ -1,135 +1,268 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Creative Hero Landing</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IIT-B CA Internship Project — Utkarsh Jadhav</title>
+  <meta name="description" content="A responsive & accessible landing page with contact flow, built for the IIT-B Campus Ambassador program." />
+
+  <!-- Tailwind CDN for quick prototyping (production: build with Tailwind CLI for best performance) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
-    /* Reset */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #0f172a; /* dark navy */
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      overflow: hidden;
-    }
-
-    .hero {
-      position: relative;
-      text-align: center;
-      z-index: 1;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 4rem);
-      font-weight: 700;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeUp 1.2s ease forwards 1.5s;
-    }
-
-    .hero p {
-      margin-top: 1rem;
-      font-size: clamp(1rem, 2vw, 1.3rem);
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeUp 1.2s ease forwards 2.2s;
-      color: #e2e8f0;
-    }
-
-    /* Circle background animation */
-    .circles {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 20px;
-      height: 20px;
-      transform: translate(-50%, -50%);
-      z-index: 0;
-    }
-
-    .circles span {
-      position: absolute;
-      border: 2px solid #38bdf8;
-      border-radius: 50%;
-      animation: pulse 6s infinite;
-      opacity: 0.7;
-    }
-
-    .circles span:nth-child(1) {
-      width: 200px;
-      height: 200px;
-      animation-delay: 0s;
-    }
-
-    .circles span:nth-child(2) {
-      width: 350px;
-      height: 350px;
-      animation-delay: 1s;
-      border-color: #818cf8;
-    }
-
-    .circles span:nth-child(3) {
-      width: 500px;
-      height: 500px;
-      animation-delay: 2s;
-      border-color: #f472b6;
-    }
-
-    .circles span:nth-child(4) {
-      width: 700px;
-      height: 700px;
-      animation-delay: 3s;
-      border-color: #38bdf8;
-    }
-
-    /* Animations */
-    @keyframes pulse {
-      0% {
-        transform: scale(0.8);
-        opacity: 0.2;
-      }
-      50% {
-        transform: scale(1);
-        opacity: 0.7;
-      }
-      100% {
-        transform: scale(1.1);
-        opacity: 0.1;
-      }
-    }
-
-    @keyframes fadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+    /* Small custom styles for focus rings and transitions */
+    :root { --brand: #0b5fff; }
+    .focus-ring:focus { outline: 3px solid rgba(11,95,255,0.18); outline-offset: 2px; }
+    html { scroll-behavior: smooth; }
   </style>
 </head>
-<body>
-  <div class="hero">
-    <div class="circles">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
+<body class="bg-white text-slate-800 leading-relaxed antialiased">
+  <header class="fixed w-full bg-white/80 backdrop-blur z-30 shadow-sm">
+    <nav class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between" aria-label="Primary Navigation">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-md bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-semibold">UT</div>
+        <div>
+          <a class="text-lg font-semibold" href="#home">IIT-B CA Internship</a>
+          <div class="text-xs text-slate-500">Landing · Accessible · Responsive</div>
+        </div>
+      </div>
+
+      <div class="hidden md:flex gap-6 items-center">
+        <a href="#about" class="hover:underline focus-ring">About</a>
+        <a href="#contact" class="hover:underline focus-ring">Contact</a>
+        <a href="https://github.com/uttu3007-cyber" target="_blank" rel="noopener" class="px-3 py-1 border rounded-md text-sm focus-ring">GitHub</a>
+      </div>
+
+      <button id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2 rounded-md focus-ring">
+        <span class="sr-only">Open menu</span>
+        ☰
+      </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden bg-white/95 shadow-md hidden" role="menu">
+      <div class="px-4 py-3 flex flex-col gap-2">
+        <a href="#about" class="block">About</a>
+        <a href="#contact" class="block">Contact</a>
+        <a href="https://github.com/uttu3007-cyber" target="_blank" rel="noopener" class="block">GitHub</a>
+      </div>
     </div>
-    <h1>Innovate. Create. Inspire.</h1>
-    <p>Where imagination meets technology</p>
-  </div>
+  </header>
+
+  <main id="home" class="pt-24">
+    <!-- Hero -->
+    <section class="max-w-5xl mx-auto px-4 py-16 grid gap-8 md:grid-cols-2 items-center">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold">IIT-B CA Internship Project</h1>
+        <p class="mt-4 text-slate-600">A responsive & accessible landing page with contact flow, built for the IIT-B Campus Ambassador program.</p>
+
+        <div class="mt-6 flex gap-3">
+          <a href="#contact" class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-blue-600 text-white font-medium focus-ring" aria-label="Get in touch">Get in touch</a>
+          <a href="#about" class="inline-flex items-center px-4 py-3 rounded-lg border focus-ring">Learn more</a>
+        </div>
+
+        <ul class="mt-6 grid gap-2 text-sm text-slate-600">
+          <li>• Built with semantic HTML, Tailwind CSS, and vanilla JavaScript.</li>
+          <li>• Accessible forms (ARIA, labels, keyboard-friendly).</li>
+          <li>• Smooth client-side validation and friendly error messages.</li>
+        </ul>
+      </div>
+
+      <!-- Updated Preview Section -->
+      <div class="order-first md:order-last">
+        <figure class="preview-card bg-slate-50 rounded-xl p-6 shadow-sm focus:outline-none transition-transform transform hover:scale-105 hover:shadow-lg duration-500" tabindex="0" aria-labelledby="previewTitle" role="group">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 id="previewTitle" class="text-lg font-semibold">Preview — Hover to animate</h3>
+              <p class="text-xs text-slate-500">IIT-B Techfest themed animation (hover / focus)</p>
+            </div>
+            <div class="text-sm text-slate-500">Demo</div>
+          </div>
+
+          <!-- Anime image with hover effects -->
+          <div class="relative w-full h-52 rounded-md overflow-hidden">
+            <img src="https://w7.pngwing.com/pngs/38/213/png-transparent-desktop-anime-drawing-4k-resolution-anime-cg-artwork-manga-computer-wallpaper.png" 
+                 alt="Anime desktop wallpaper" 
+                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-110 hover:rotate-1" />
+          </div>
+
+          <figcaption class="sr-only">Hover or focus this card to see the anime image slightly zoom and rotate.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="max-w-5xl mx-auto px-4 py-12">
+      <div class="bg-white rounded-2xl shadow-sm p-6 md:p-10">
+        <h2 class="text-2xl font-bold">About this project</h2>
+        <p class="mt-4 text-slate-700">This project demonstrates modern web development practices with a focus on accessibility and responsiveness. It includes a single-page layout, smooth navigation, and an accessible contact form with client-side validation. Designed to meet IIT-B CA submission standards: clean, professional, and production-ready.</p>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <div>
+            <h3 class="font-semibold">Accessibility</h3>
+            <ul class="mt-2 text-sm text-slate-600 list-disc pl-5">
+              <li>Semantic markup (header, nav, main, section, footer).</li>
+              <li>Visible focus states and logical tab order.</li>
+              <li>ARIA attributes where needed.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold">Performance & UX</h3>
+            <ul class="mt-2 text-sm text-slate-600 list-disc pl-5">
+              <li>Responsive layout across devices.</li>
+              <li>Client-side validation with clear inline errors.</li>
+              <li>Keyboard-friendly interactions and reduced motion where possible.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-4xl mx-auto px-4 py-12">
+      <div class="bg-white rounded-2xl shadow p-6 md:p-10">
+        <h2 class="text-2xl font-bold">Contact</h2>
+        <p class="mt-2 text-slate-600">Fill the form or use the contact details below. This form validates on the client and shows a success message — it's ready to be wired to Formspree / EmailJS if you want real email delivery.</p>
+
+        <form id="contactForm" class="mt-6 grid gap-4" novalidate aria-describedby="formNote">
+          <div>
+            <label for="name" class="block text-sm font-medium">Name <span class="text-red-600">*</span></label>
+            <input id="name" name="name" type="text" required aria-required="true" aria-label="Your full name" class="mt-1 block w-full rounded-md border px-3 py-2 focus:ring-2 focus:ring-offset-1 focus:ring-blue-400 focus:outline-none" />
+            <p id="nameError" class="text-sm text-red-600 mt-1 hidden" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium">Email <span class="text-red-600">*</span></label>
+            <input id="email" name="email" type="email" required aria-required="true" aria-label="Your email address" class="mt-1 block w-full rounded-md border px-3 py-2 focus:ring-2 focus:ring-offset-1 focus:ring-blue-400 focus:outline-none" />
+            <p id="emailError" class="text-sm text-red-600 mt-1 hidden" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium">Message <span class="text-red-600">*</span></label>
+            <textarea id="message" name="message" rows="5" required aria-required="true" aria-label="Message for Utkarsh" class="mt-1 block w-full rounded-md border px-3 py-2 focus:ring-2 focus:ring-offset-1 focus:ring-blue-400 focus:outline-none"></textarea>
+            <p id="messageError" class="text-sm text-red-600 mt-1 hidden" aria-live="polite"></p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="submitBtn" type="submit" class="inline-flex items-center px-5 py-2 rounded-md bg-blue-600 text-white font-medium focus-ring" aria-live="polite">Send message</button>
+            <div id="formStatus" role="status" aria-live="polite" class="text-sm text-green-600 hidden">Message sent (demo).</div>
+          </div>
+
+          <p id="formNote" class="text-xs text-slate-500">Note: This demo shows client-side validation and a success message. For email delivery, configure Formspree or EmailJS.</p>
+        </form>
+
+        <hr class="my-6" />
+
+        <div class="grid gap-3 md:grid-cols-2">
+          <div>
+            <h4 class="font-medium">Direct contact</h4>
+            <p class="mt-2 text-sm text-slate-700">📞 8208311980<br/>✉️ <a href="mailto:uttu3007@gmail.com" class="underline">uttu3007@gmail.com</a><br/>🔗 <a href="https://www.linkedin.com/in/utkarsh-jadhav-122540329/" target="_blank" rel="noopener">LinkedIn</a></p>
+          </div>
+
+          <div>
+            <h4 class="font-medium">Code & hosting</h4>
+            <p class="mt-2 text-sm text-slate-700">GitHub: <a href="https://github.com/uttu3007-cyber" target="_blank" rel="noopener" class="underline">uttu3007-cyber</a><br/>Deployment ready for GitHub Pages / Netlify / Vercel.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-12 py-8 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-4 text-center text-sm text-slate-600">
+      <p>Made with ❤️ by <strong>Utkarsh Jadhav</strong> — IIT-B CA Internship Submission · 2025</p>
+      <p class="mt-2"> <a href="https://www.linkedin.com/in/utkarsh-jadhav-122540329/" target="_blank" rel="noopener" class="underline">LinkedIn</a> · <a href="https://github.com/uttu3007-cyber" target="_blank" rel="noopener" class="underline">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => {
+      const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+      mobileBtn.setAttribute('aria-expanded', (!expanded).toString());
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Form validation
+    const form = document.getElementById('contactForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const messageError = document.getElementById('messageError');
+    const status = document.getElementById('formStatus');
+
+    function showError(el, msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.previousElementSibling && el.previousElementSibling.setAttribute('aria-invalid', 'true');
+    }
+    function clearError(el) {
+      el.textContent = '';
+      el.classList.add('hidden');
+      el.previousElementSibling && el.previousElementSibling.removeAttribute('aria-invalid');
+    }
+
+    function isValidEmail(email) {
+      // simple but effective pattern
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      // Name
+      if (!nameInput.value.trim()) {
+        showError(nameError, 'Please enter your name.');
+        ok = false;
+      } else {
+        clearError(nameError);
+      }
+      // Email
+      if (!emailInput.value.trim()) {
+        showError(emailError, 'Please enter your email.');
+        ok = false;
+      } else if (!isValidEmail(emailInput.value.trim())) {
+        showError(emailError, 'Please enter a valid email address.');
+        ok = false;
+      } else {
+        clearError(emailError);
+      }
+      // Message
+      if (!messageInput.value.trim() || messageInput.value.trim().length < 10) {
+        showError(messageError, 'Message must be at least 10 characters.');
+        ok = false;
+      } else {
+        clearError(messageError);
+      }
+
+      if (!ok) return;
+
+      // Demo success behaviour (no backend)
+      status.classList.remove('hidden');
+      form.reset();
+      // hide after a while
+      setTimeout(() => status.classList.add('hidden'), 4500);
+    });
+
+    // Real-time validation (optional)
+    [nameInput, emailInput, messageInput].forEach(input => {
+      input.addEventListener('input', () => {
+        if (input === nameInput) {
+          if (input.value.trim()) clearError(nameError);
+        }
+        if (input === emailInput) {
+          if (isValidEmail(input.value.trim())) clearError(emailError);
+        }
+        if (input === messageInput) {
+          if (input.value.trim().length >= 10) clearError(messageError);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
